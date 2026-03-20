@@ -1,0 +1,451 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Brand Colors */
+  --color-bg: #110a2e;
+  --color-accent-blue: #1054e5;
+  --color-accent-pink: #e521ff;
+  --color-accent-yellow: #ffb700;
+  --color-white: #ffffff;
+
+  /* Gradients */
+  --gradient-button: linear-gradient(135deg, #1054e5 0%, #1054e5 60%, #e521ff 100%);
+  --gradient-button-accent: linear-gradient(135deg, rgba(229,33,255,0) 0%, rgba(229,33,255,1) 100%);
+  --gradient-header: linear-gradient(180deg, #110a2e 0%, rgba(17,10,46,0.01) 100%);
+  --gradient-footer-glow: radial-gradient(ellipse at center, rgba(16,84,229,0.5) 0%, transparent 70%);
+}
+
+@theme inline {
+  --color-bg: #110a2e;
+  --color-accent-blue: #1054e5;
+  --color-accent-pink: #e521ff;
+  --color-accent-yellow: #ffb700;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #110a2e;
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography classes matching Figma */
+.h1 {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 64px;
+}
+
+.h2 {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 56px;
+}
+
+.subtitle-1 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.subtitle-2 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.subtitle-2-regular {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+.regular-l {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 32px;
+}
+
+.regular-m {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.label-l {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 32px;
+}
+
+.label-m-bold {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.label-m {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+.label-s-bold {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+/* Container */
+.container-1200 {
+  width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Button (L) - primary large button with gradient */
+.btn-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 80px;
+  border-radius: 40px;
+  background: #1054e5;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  padding: 0;
+}
+
+.btn-l::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(229,33,255,0) 0%, rgba(229,33,255,1) 100%);
+  border-radius: 40px;
+}
+
+.btn-l .btn-l-label {
+  position: relative;
+  z-index: 1;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  color: #ffffff;
+  padding: 0 24px 0 32px;
+  white-space: nowrap;
+}
+
+.btn-l .btn-l-accent {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  border-radius: 40px;
+  background: #1054e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.btn-l .btn-l-accent::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(229,33,255,0) 0%, rgba(229,33,255,1) 100%);
+  border-radius: 40px;
+}
+
+.btn-l .btn-l-accent svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* Button (S) - small secondary button */
+.btn-s {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.08);
+  cursor: pointer;
+  border: none;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #ffffff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Login Button */
+.btn-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 48px;
+  border-radius: 40px;
+  background: #1054e5;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  padding: 0;
+}
+
+.btn-login::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(229,33,255,0) 0%, rgba(229,33,255,1) 100%);
+  border-radius: 40px;
+}
+
+.btn-login span {
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #ffffff;
+  padding: 0 16px 0 20px;
+}
+
+.btn-login .btn-login-accent {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  background: #1054e5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+.btn-login .btn-login-accent::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(229,33,255,0) 0%, rgba(229,33,255,1) 100%);
+  border-radius: 40px;
+}
+
+.btn-login .btn-login-accent svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* Nav Button */
+.btn-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  border-radius: 40px;
+  background: transparent;
+  cursor: pointer;
+  border: none;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #ffffff;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.btn-nav:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* Language Select */
+.lang-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.08);
+  cursor: pointer;
+  border: none;
+  padding: 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #ffffff;
+}
+
+/* Chips */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  border-radius: 30px;
+  background: rgba(255,255,255,0.08);
+  cursor: pointer;
+  border: none;
+  padding: 0 16px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  color: rgba(255,255,255,0.6);
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  color: #ffffff;
+  background: rgba(255,255,255,0.12);
+}
+
+.chip.selected {
+  color: #ffffff;
+  background: rgba(255,255,255,0.16);
+}
+
+/* Text Field */
+.text-field {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 76px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0 24px;
+  width: 540px;
+}
+
+.text-field input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+  color: #ffffff;
+  flex: 1;
+}
+
+.text-field input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+/* Benefit card */
+.benefit-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  width: 640px;
+}
+
+.benefit-card:first-child {
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Icon box */
+.icon-box {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Client card */
+.client-card {
+  width: 200px;
+  height: 200px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Play video button */
+.play-btn {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.play-btn-inner {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Glow effects */
+.glow-blue {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(16,84,229,0.4) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.glow-pink {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(229,33,255,0.3) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* Section layout */
+.section-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 80px;
+}
+
+.section-left {
+  width: 480px;
+  flex-shrink: 0;
+}
+
+.section-right {
+  width: 640px;
+  flex-shrink: 0;
+}
